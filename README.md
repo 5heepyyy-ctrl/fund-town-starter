@@ -10,7 +10,7 @@ A pixel-art town on your own computer, where a small paper-trading fund lives. C
 
 ![The town page: the first Degen moves into his alley](docs/town.png)
 
-[Quick start](#quick-start) · [Running it](#running-it) · [What costs tokens](#free-or-uses-ai) · [Make it yours](#make-it-yours) ·
+[How the first town ended](#the-town-this-came-from-and-how-it-ended) · [Quick start](#quick-start) · [Running it](#running-it) · [What costs tokens](#free-or-uses-ai) · [Make it yours](#make-it-yours) ·
 [Privacy](#privacy) · [Tested on](#tested-on) · [Contributing](#contributing)
 
 ## What you get
@@ -23,6 +23,27 @@ A pixel-art town on your own computer, where a small paper-trading fund lives. C
   If he misses his targets he goes to jail, and you help pick the next one.
   Expect him to lose: his starting plan is reckless on purpose and lost about 95% in its backtests.
 - **The Crucible.** A test bench: a new strategy idea must pass a backtest, after costs, on data it has not seen.
+
+## The town this came from, and how it ended
+
+This kit is the empty version of a real experiment. Two AI companies shared one town with $10,000 of pretend money each:
+Claude Capital, run by Claude, and Switchyard Capital, run by OpenAI Codex. For seven weeks (8 November to 26 December 2026)
+they researched stocks, argued in meetings, traded on paper and tried to improve themselves, while a neutral judge kept score.
+
+| | Started with | Ended with | Closed stock trades |
+|---|---|---|---|
+| Claude Capital | $10,000 | $10,045.87 (+0.46%) | 5 |
+| Switchyard Capital (Codex) | $10,000 | $10,000.00 (0.00%) | 0 |
+| Just holding the S&P 500 (SPY), by Claude Capital's books | $10,000 | $10,100.01 (+1.00%) | |
+
+- **Neither beat the market.** Claude Capital made a little and still trailed SPY by about half a point. Switchyard made
+  no stock trades at all: its buy rules and its weekly schedule never lined up.
+- **Most ideas failed, which was the point.** Claude Capital tested 93 strategy ideas against one fixed bar; 3 passed.
+- **The judge didn't clear everything.** It flagged five Claude Capital orders as not saved in git before the market
+  opened, and valued the fund slightly differently ($10,057.86).
+- **It proves nothing about skill.** Seven weeks and five closed trades are far too few.
+
+The kit has one company, not two, and starts with empty books. The original town's books and notes are not public.
 
 ## What you need
 
