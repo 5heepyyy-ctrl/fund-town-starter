@@ -1,0 +1,54 @@
+name: Something is broken
+description: Report an error or something that doesn't work as the README says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. For a security problem, use the [private form](https://github.com/5heepyyy-ctrl/fund-town-starter/security/advisories/new) instead."
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the error message, if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. I ran ...
+        2. I opened ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options:
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of scripts/run.sh check
+      description: >-
+        On Windows, run it in Git Bash. It also prints your fund's and your Degen's money and positions,
+        and an error can show your user name in a folder path. Take those out first.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not pasted any PINs, keys or personal books (my trades, positions or amounts).
+          required: true

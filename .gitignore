@@ -1,0 +1,27 @@
+# Python and caches
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# private: never commit these
+.env*
+secrets/
+data/degen/pin.txt
+.claude/settings.local.json
+
+# made or downloaded again by the scripts
+dashboard/index.html
+logs/
+data/prices/
+data/degen/.lock
+data/events/_last.txt
+data/lab/*/
+data/news_history/
+data/sec_history/
+backtests/scratch/
+
+# computer and editor files
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/cache

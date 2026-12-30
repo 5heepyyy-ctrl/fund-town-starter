@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Degen Alley Live</title>
+    <style>
+      :root {
+        --bg: #14121c;
+        --card: #221f2f;
+        --card2: #1a1825;
+        --bd: #0b0a10;
+        --hl: #3d3852;
+        --tx: #f4f1e8;
+        --mu: #a9a6b8;
+        --gr: #4fd17a;
+        --rd: #ff5d5d;
+        --or: #ff9a3c;
+        --pk: #ff4fd8;
+        --cy: #4ff0ff;
+        --gd: #ffd23f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          14px/1.45 ui-monospace,
+          "SF Mono",
+          Menlo,
+          Consolas,
+          monospace;
+      }
+      body {
+        background-image: radial-gradient(#221e2e 1px, transparent 1px);
+        background-size: 8px 8px;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 14px 14px 40px;
+      }
+      .px {
+        border: 3px solid var(--bd);
+        box-shadow:
+          inset 0 0 0 2px var(--hl),
+          4px 4px 0 var(--bd);
+        background: var(--card);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .neon {
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--pk);
+        text-shadow:
+          0 0 6px var(--pk),
+          0 0 14px #ff4fd880;
+        font-size: 18px;
+      }
+      .sub {
+        color: var(--mu);
+        font-size: 12px;
+      }
+      .sp {
+        flex: 1;
+      }
+      button {
+        font: inherit;
+        font-weight: 900;
+        text-transform: uppercase;
+        cursor: pointer;
+        border: 2px solid var(--bd);
+      }
+      #reload {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        background: var(--gd);
+        color: #1a1720;
+        box-shadow: 4px 4px 0 var(--bd);
+        margin-bottom: 14px;
+      }
+      #reload:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--bd);
+      }
+      #reload[disabled] {
+        opacity: 0.6;
+      }
+      .card {
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+      .k {
+        color: var(--mu);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .big {
+        font-size: 30px;
+        font-weight: 900;
+        margin: 4px 0;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+        border-bottom: 2px dashed #34304a;
+        font-size: 13px;
+      }
+      .row:last-child {
+        border-bottom: 0;
+      }
+      .row span {
+        color: var(--mu);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .up {
+        color: var(--gr);
+      }
+      .dn {
+        color: var(--rd);
+      }
+      .chip {
+        display: inline-block;
+        padding: 2px 8px;
+        border: 2px solid var(--bd);
+        font-weight: 900;
+        font-size: 12px;
+        color: #1a1720;
+      }
+      .alive {
+        background: var(--gr);
+      }
+      .dead {
+        background: var(--rd);
+      }
+      .wait {
+        background: var(--or);
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        color: var(--gd);
+      }
+      .opt {
+        padding: 12px;
+        margin-bottom: 12px;
+        background: var(--card2);
+        border: 2px solid var(--bd);
+      }
+      .opt.rec {
+        border-color: var(--gd);
+        box-shadow: 0 0 0 2px var(--gd) inset;
+      }
+      .opt .lab {
+        font-size: 22px;
+        font-weight: 900;
+      }
+      .bar {
+        height: 12px;
+        background: #120f18;
+        border: 2px solid var(--bd);
+        margin: 3px 0 8px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+      }
+      .risk i {
+        background: repeating-linear-gradient(90deg, var(--rd) 0 6px, #c83a3a 6px 8px);
+      }
+      .rew i {
+        background: repeating-linear-gradient(90deg, var(--gr) 0 6px, #36a85e 6px 8px);
+      }
+      .pick {
+        width: 100%;
+        padding: 10px;
+        background: var(--cy);
+        color: #1a1720;
+        box-shadow: 3px 3px 0 var(--bd);
+      }
+      .small {
+        font-size: 12px;
+        color: var(--mu);
+      }
+      .t {
+        font-size: 12.5px;
+        padding: 6px 0;
+        border-bottom: 2px dashed #34304a;
+      }
+      .t:last-child {
+        border-bottom: 0;
+      }
+      canvas {
+        width: 100%;
+        height: 90px;
+        image-rendering: pixelated;
+        display: block;
+        background: var(--card2);
+        border: 2px solid var(--bd);
+      }
+      #err {
+        color: var(--rd);
+        font-size: 12px;
+        min-height: 1em;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      #reload {
+        flex-basis: 100%;
+        order: 9;
+        margin: 2px 0 0;
+      }
+      .auto {
+        display: none;
+      }
+      /* Desktop: wider page, equity + big chart on top, the rest in columns */
+      @media (min-width: 900px) {
+        .wrap {
+          max-width: 1320px;
+          padding: 24px 24px 48px;
+        }
+        header {
+          margin-bottom: 18px;
+          flex-wrap: nowrap;
+        }
+        .neon {
+          font-size: 24px;
+        }
+        #reload {
+          flex-basis: auto;
+          order: 0;
+          width: auto;
+          margin: 0 0 0 10px;
+          padding: 9px 16px;
+          font-size: 13px;
+        }
+        .auto {
+          display: inline;
+          margin-left: 10px;
+        }
+        .top {
+          display: grid;
+          grid-template-columns: minmax(340px, 1fr) 2fr;
+          gap: 14px;
+          margin-bottom: 2px;
+        }
+        .top > .card {
+          margin-bottom: 12px;
+        }
+        .top > .full {
+          grid-column: 1 / -1;
+        } /* the "pick his next plan" card spans the whole row */
+        .full .opts {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 12px;
+        }
+        .top .chart {
+          display: flex;
+          flex-direction: column;
+        }
+        .top .chart canvas {
+          flex: 1;
+          height: auto;
+          min-height: 200px;
+        }
+        .cols {
+          display: flex;
+          gap: 14px;
+          align-items: flex-start;
+        }
+        .cols > .col {
+          flex: 1;
+          min-width: 0;
+        }
+        .big {
+          font-size: 38px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="neon">DEGEN ALLEY</div>
+          <div class="sub" id="who">live paper crypto · 5 markets at once · a program, no AI</div>
+        </div>
+        <span class="sp"></span><span class="sub auto">auto-refresh every 60s</span
+        ><a href="/jail" class="chip" style="text-decoration: none; color: #ff4d4d; margin-right: 6px">JAIL ↗</a
+        ><a href="/town" class="chip" style="text-decoration: none; color: #4ff0ff; margin-right: 6px">TOWN ↗</a
+        ><span id="status" class="chip wait">…</span>
+        <button id="reload">↻ Reload live stats</button>
+      </header>
+      <div id="err"></div>
+      <div id="main"></div>
+    </div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const usd = (v) =>
+        v == null ? "–" : "$" + (+v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const pct = (v, d = 2) => (v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(d) + "%");
+      const cls = (v) => (v > 0 ? "up" : v < 0 ? "dn" : "");
+      const ago = (iso) => {
+        if (!iso) return "–";
+        const s = (Date.now() - new Date(iso.endsWith("Z") ? iso : iso + "Z")) / 1000;
+        return s < 90
+          ? Math.round(s) + "s ago"
+          : s < 5400
+            ? Math.round(s / 60) + "m ago"
+            : Math.round(s / 3600) + "h ago";
+      };
+      const stratTxt = (s) =>
+        s
+          ? `${s.name} · ${s.lev}×${s.stop_pct ? " · stop " + +(s.stop_pct * 100).toFixed(1) + "%" : ""}${s.tp_pct ? " · target +" + +(s.tp_pct * 100).toFixed(1) + "%" : ""}${s.look ? " · " + s.look + "h signal" : ""}${s.dip ? " · dip " + (s.dip * 100).toFixed(1) + "%" : ""}`
+          : "–";
+
+      async function load() {
+        $("reload").disabled = true;
+        $("reload").textContent = "… pulling live prices";
+        try {
+          const r = await fetch("/api/state", { cache: "no-store" });
+          const d = await r.json();
+          if (d.error) throw new Error(d.error);
+          render(d);
+          $("err").textContent = "";
+        } catch (e) {
+          $("err").textContent = "Couldn't reach the degen: " + e.message;
+        }
+        $("reload").disabled = false;
+        $("reload").textContent = "↻ Reload live stats";
+      }
+      $("reload").onclick = load;
+      const desktop = () => matchMedia("(min-width: 900px)").matches;
+      setInterval(() => {
+        if (!document.hidden && desktop() && !$("reload").disabled) load();
+      }, 60000);
+      let lastData = null,
+        rsz;
+      addEventListener("resize", () => {
+        clearTimeout(rsz);
+        rsz = setTimeout(() => lastData && render(lastData), 150);
+      });
+
+      function render(d) {
+        const st = $("status");
+        if (d.status === "NOT STARTED") {
+          st.textContent = "NOBODY HOME";
+          st.className = "chip wait";
+          $("who").textContent = "the alley is empty · paper crypto, a program, no AI";
+          $("main").innerHTML = `<div class="card px"><h3>YOUR FIRST DEGEN HASN'T MOVED IN YET</h3>
+    <div>He gets ${usd(d.start)} of paper money and trades crypto every hour. He moves in when the town starts: stop it and start it again.</div><br>
+    <div class="small">He only trades while something calls him every hour (scripts/run.sh degen).</div></div>`;
+          return;
+        }
+        const vacant = d.status === "AWAITING_PICK",
+          jailed = d.vacant_reason === "jailed";
+        st.textContent =
+          d.status === "ALIVE"
+            ? "ALIVE · #" + d.life
+            : vacant
+              ? jailed
+                ? "JAILED · PICK A SUCCESSOR"
+                : "DEAD · PICK A PLAN"
+              : d.status;
+        const pz = d.persona;
+        $("who").textContent = vacant
+          ? "the alley is empty: pick who moves in"
+          : pz
+            ? `#${d.life} ${pz.name} · ${pz.age}, ${pz.vibe} · a program, no AI`
+            : "live paper crypto · a program, no AI";
+        st.className = "chip " + (d.status === "ALIVE" ? "alive" : d.status === "AWAITING_PICK" ? "wait" : "dead");
+        const vs = d.equity != null ? d.equity / d.start - 1 : null;
+        const ps = d.positions || [];
+        // Phone: one column of cards in `h`. Desktop: equity + chart (and the death-pick card) go in `top`,
+        // the rest in `h`, which masonry() then spreads over columns.
+        const wide = desktop();
+        let top = "",
+          h = `
+  <div class="card px"><div class="k">Equity (live)</div><div class="big ${cls(vs)}">${usd(d.equity)}</div>
+    <div class="row"><span>vs ${usd(d.start)} this life</span><b class="${cls(vs)}">${pct(vs)}</b></div>
+    <div class="row"><span>BTC buy & hold instead</span><b>${usd(d.btc_hold)}</b></div>
+    <div class="row"><span>Fees + funding paid</span><b>${usd(d.fees + d.funding)}</b></div>
+    <div class="row"><span>Lives used / reloads</span><b>${d.life} / ${d.reloads}</b></div>
+    <div class="row"><span>Updated</span><b>${new Date().toLocaleTimeString()} · last hourly tick ${ago(d.last_tick)}</b></div></div>`;
+        const chart = `<div class="card px chart"><h3>EQUITY · LAST 7 DAYS</h3><canvas id="eq" width="240" height="60"></canvas></div>`;
+        if (wide) {
+          top = h + chart;
+          h = "";
+        }
+        h += `<div class="card px"><h3>POSITIONS · ${ps.length}/${d.slots} SLOTS</h3>${
+          ps.length
+            ? ps
+                .map(
+                  (p) => `
+    <div class="opt"><div class="row" style="border:0"><b style="font-size:18px">${esc(p.coin)} <span class="small">${p.lev}× long</span></b><b class="${cls(p.pnl)}">${usd(p.pnl)}</b></div>
+    <div class="row"><span>Entry → now</span><b>${usd(p.entry)} → ${usd(p.price)}</b></div>
+    <div class="row"><span>Price move</span><b class="${cls(p.move)}">${pct(p.move)}</b></div>
+    <div class="row"><span>Liquidation near</span><b class="dn">${usd(p.liq_price)}</b></div></div>`,
+                )
+                .join("")
+            : `<div class="small">${d.status === "ALIVE" ? !d.last_tick ? "He hasn't traded yet. He starts with the first <b>scripts/run.sh degen</b>." : "All five in cash: no coin is signalling right now." : "No positions."}</div>`
+        }
+    <div class="row"><span>Free cash</span><b>${usd(d.cash)}</b></div>
+    <div class="row"><span>Strategy</span><b>${esc(stratTxt(d.strategy))}</b></div></div>`;
+        const hv = d.health;
+        if (hv) {
+          const col = hv.verdict === "ON TARGET" ? "alive" : hv.verdict === "OFF TARGET" ? "dead" : "wait";
+          const wr = hv.win_rate == null ? "–" : Math.round(hv.win_rate * 100) + "%";
+          h += `<div class="card px"><h3>SCORECARD · PER TRADE <span class="chip ${col}">${esc(hv.verdict)}</span></h3>
+      <div class="small">Targets: win rate ≥ 28% · risk:reward 1:3 (at least 1:2 after costs) · profit after fees. Last ${hv.window} closed trades.</div>
+      <div class="row"><span>Win rate</span><b class="${hv.win_rate == null ? "" : hv.win_rate >= 0.28 ? "up" : "dn"}">${wr}</b></div>
+      <div class="row"><span>Risk : reward (real)</span><b class="${hv.rr == null ? "" : hv.rr >= 2 ? "up" : "dn"}">${hv.rr == null ? "–" : "1 : " + hv.rr.toFixed(1)}</b></div>
+      <div class="row"><span>Net on margin</span><b class="${cls(hv.net_on_margin)}">${pct(hv.net_on_margin, 1)}</b></div>
+      <div class="row"><span>Trades on this strategy</span><b>${hv.trades} · review in ${hv.trades_to_review}</b></div>
+      <div class="small">${esc(hv.why)}. The Bastion reviews him every ${hv.review_every} trades: OFF TARGET means jail.</div></div>`;
+        }
+        if (!wide) h += chart;
+        if (d.options) {
+          const o = d.options;
+          const opt = `<div class="card px full"><h3>${jailed ? "HE'S IN THE BASTION'S JAIL: PICK HIS SUCCESSOR" : "HE DIED: PICK HIS NEXT PLAN"}</h3>
+      <div class="small">#${o.after_life} ${jailed ? "was jailed" : "ended"} (${esc(o.cause)}) on <b>${esc(stratTxt(o.dead_strategy))}</b>.
+      The new Degen inherits the handbook, and no plan repeats a strategy that already failed.
+      Each plan was test-run on ${esc(o.test_window)}. He waits in cash until you pick.
+      If nobody picks by ${esc(String(o.deadline).slice(0, 16).replace("T", " "))} (the town's time), <b>${o.recommended}</b> starts automatically.</div><br>
+      <div class="opts">${o.options
+        .map(
+          (x) => `<div class="opt ${x.label === o.recommended ? "rec" : ""}">
+        <div class="lab">${x.label}${x.label === o.recommended ? ' <span class="chip alive">RECOMMENDED</span>' : ""}</div>
+        <div class="small">${esc(x.idea)}</div><div><b>${esc(stratTxt(x.strategy))}</b></div><br>
+        <div class="small">RISK ${x.risk}/100</div><div class="bar risk"><i style="width:${x.risk}%"></i></div>
+        <div class="small">REWARD ${x.reward}/100</div><div class="bar rew"><i style="width:${x.reward}%"></i></div>
+        <div class="small">test: ${pct(x.test_return, 1)} · worst drop ${pct(x.test_max_drop, 1)} · ${x.test_trades} trades${x.died_in_test ? " · DIED in test" : ""}</div><br>
+        <button class="pick" data-l="${x.label}">Pick ${x.label}</button></div>`,
+        )
+        .join("")}</div></div>`;
+          if (wide) top = opt + top;
+          else h = opt + h; // the pick is the urgent thing: always first
+        }
+        h += `<div class="card px"><h3>TRADE ANALYSIS</h3>${
+          d.notes.length
+            ? d.notes
+                .map(
+                  (n) => `<div class="t">
+      <b class="${n.verdict === "win" ? "up" : "dn"}">${n.verdict.toUpperCase()}</b> ${esc(n.coin.replace("-USD", ""))} ${n.leverage}× · held ${n.hours_held}h ·
+      price ${pct(n.price_move)} · on margin <b class="${cls(n.pnl_on_margin)}">${pct(n.pnl_on_margin)}</b> · fees ${usd(n.fees)}<br>
+      <span class="small">closed: ${esc(n.why_closed)}</span></div>`,
+                )
+                .join("")
+            : `<div class="small">No closed trades yet: analysis appears when one closes.</div>`
+        }</div>`;
+        h += `<div class="card px"><h3>RECENT TRADES</h3>${
+          d.trades.length
+            ? d.trades
+                .map(
+                  (t) => `<div class="t">
+      <b class="${t.side === "BUY" ? "up" : "dn"}">${esc(t.side)}</b> ${esc(String(t.coin).replace("-USD", ""))} @ ${usd(t.price)} · fee ${usd(t.fee)}${t.life !== d.life ? ` <span class="chip wait">#${t.life} in jail</span>` : ""}
+      <span class="small"> · ${esc(String(t.time).replace("T", " "))} UTC</span><br><span class="small">${esc(t.note)}</span></div>`,
+                )
+                .join("")
+            : `<div class="small">No trades yet.</div>`
+        }</div>`;
+        const jl = d.jail || [];
+        h += `<div class="card px"><h3>🔒 THE BASTION'S JAIL · ${jl.length}/${d.jail_cells || 2} CELLS</h3>${
+          jl.length
+            ? jl
+                .map(
+                  (c) => `<div class="opt">
+      <div class="row" style="border:0"><b>#${c.life} ${esc(c.persona ? c.persona.name : "")}</b><b class="${cls(c.since_jail)}">${usd(c.equity)}</b></div>
+      <div class="row"><span>Since jailed</span><b class="${cls(c.since_jail)}">${pct(c.since_jail, 1)}</b></div>
+      <div class="row"><span>Probation ends</span><b>${esc(String(c.probation_until).replace("T", " "))} UTC</b></div>
+      <div class="row"><span>Strategy</span><b>${esc(stratTxt(c.strategy))}</b></div>
+      <div class="small">Jailed for: ${esc(c.why)}. He keeps trading; he's back in the alley if he makes money AND beats the alley Degen over 5 days.</div></div>`,
+                )
+                .join("")
+            : `<div class="small">Empty. A Degen goes here when the Bastion finds him OFF TARGET at a review.</div>`
+        }</div>`;
+        if (d.lives.length)
+          h += `<div class="card px"><h3>📓 THE HANDBOOK · PASSED DOWN</h3><div class="small">Every Degen who left town wrote this down for the next one.</div>${d.lives
+            .map(
+              (l) => `<div class="t">
+      <b>#${l.life} ${esc(l.name || "")}</b> · ${esc(stratTxt(l.strategy))}<br>
+      <span class="dn">${esc(l.cause)}</span>${l.win_rate != null ? ` · won ${Math.round(l.win_rate * 100)}%` : ""}${l.best ? ` · best ${esc(l.best)}` : ""}${l.worst ? ` · worst ${esc(l.worst)}` : ""}<br>
+      <span class="small">${esc(l.lesson || "")}</span></div>`,
+            )
+            .join("")}</div>`;
+        h += `<div class="card px"><h3>LIVE PRICES</h3>${
+          Object.entries(d.prices)
+            .map(([k, v]) => `<div class="row"><span>${esc(k)}</span><b>${usd(v)}</b></div>`)
+            .join("") || `<div class="small">No prices right now. Is this computer online?</div>`
+        }</div>`;
+        $("main").innerHTML = wide ? `<div class="top">${top}</div><div class="cols">${h}</div>` : h;
+        if (wide) masonry($("main").querySelector(".cols"));
+        document.querySelectorAll(".pick").forEach((b) => (b.onclick = () => doPick(b.dataset.l)));
+        lastData = d;
+        drawEq(d.equity_curve, d.start);
+      }
+
+      // Desktop: drop each card into the currently shortest column (3 columns, 2 below 1250px wide)
+      function masonry(box) {
+        const cards = [...box.children],
+          n = innerWidth >= 1250 ? 3 : 2;
+        const cols = Array.from({ length: n }, () =>
+          box.appendChild(Object.assign(document.createElement("div"), { className: "col" })),
+        );
+        cards.forEach((c) => cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(c));
+      }
+
+      function drawEq(rows, start) {
+        const c = $("eq");
+        if (!c) return;
+        if (desktop()) {
+          const r = c.getBoundingClientRect();
+          c.width = Math.max(240, Math.round(r.width / 3));
+          c.height = Math.max(60, Math.round(r.height / 3));
+        } else {
+          c.width = 240;
+          c.height = 60;
+        }
+        const x = c.getContext("2d");
+        x.imageSmoothingEnabled = false;
+        x.clearRect(0, 0, c.width, c.height);
+        if (!rows || rows.length < 2) {
+          x.fillStyle = "#a9a6b8";
+          x.font = "10px monospace";
+          x.fillText("Curve appears after a few hourly ticks.", 6, 34);
+          return;
+        }
+        const v = rows.map((r) => r[1]),
+          lo = Math.min(...v, start),
+          hi = Math.max(...v, start),
+          W = c.width,
+          H = c.height;
+        const X = (i) => Math.round(2 + (i / (v.length - 1)) * (W - 4)),
+          Y = (val) => Math.round(H - 4 - ((val - lo) / (hi - lo || 1)) * (H - 8));
+        x.fillStyle = "#3d3852";
+        for (let i = 0; i < W; i += 3) x.fillRect(i, Y(start), 1, 1); // what he started with
+        for (let i = 1; i < v.length; i++) {
+          const x0 = X(i - 1),
+            x1 = X(i),
+            y0 = Y(v[i - 1]),
+            y1 = Y(v[i]),
+            n = Math.max(1, Math.abs(x1 - x0), Math.abs(y1 - y0));
+          for (let k = 0; k <= n; k++) {
+            x.fillStyle = v[i] >= start ? "#4fd17a" : "#ff5d5d";
+            x.fillRect(Math.round(x0 + ((x1 - x0) * k) / n), Math.round(y0 + ((y1 - y0) * k) / n), 2, 2);
+          }
+        }
+      }
+
+      async function doPick(label) {
+        const pin = prompt(`Pick plan ${label}? Enter your PIN (it is in data/degen/pin.txt):`);
+        if (!pin) return;
+        try {
+          const r = await fetch("/api/pick", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ label, pin }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || r.status);
+          alert(`Plan ${label} picked. He's trading again.`);
+          load();
+        } catch (e) {
+          alert("Pick failed: " + e.message);
+        }
+      }
+      load();
+    </script>
+  </body>
+</html>

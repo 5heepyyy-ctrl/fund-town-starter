@@ -1,0 +1,7 @@
+# Your town's settings. Change these before the first start; `python -m fund.start` reads them.
+name = "My Town Capital"      # shown on the town page (keep it under 20 letters)
+starting_capital = 10000      # paper dollars for the stock fund
+degen_capital = 1000          # paper dollars for the crypto Degen
+timezone = ""                 # e.g. "Europe/London". Empty = this computer's time zone
+auto_commit = false           # true: the daily run commits your books to git
+auto_push = false             # true: the daily run also pushes them. Only with a PRIVATE repo of your own

@@ -1,0 +1,12 @@
+# Python style for the whole project: `ruff format .` then `ruff check --fix .`
+line-length = 120
+target-version = "py313"
+extend-exclude = [".claude/worktrees", "graphify-out"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]   # real mistakes, one statement per line, sorted imports
+ignore = [
+    "E402",   # some scripts set sys.path before importing the fund
+    "E731",   # small named lambdas are used on purpose in the maths
+    "E741",   # l / O / I are used as low / open / input in price code
+]

@@ -1,0 +1,34 @@
+// An empty lot next door. Rename this file to example.js, rebuild the town (Reload on the page) and look east.
+// The API is explained in town/README.md.
+TOWN.add({
+  id: "example", // also the name of its feed: town/feeds/example.json
+  name: "The Empty Lot", // shown until a feed gives the company's real name
+  w: 200, // width in town units (the town itself is 700 wide and 225 high)
+
+  // Drawn first, behind everyone. x0 is where this district starts.
+  ground(api, t, x0) {
+    const { R, text } = api;
+    api.streets(x0, 200);
+    R(x0 + 50, 104, 100, 48, "#4c4a3f"); // the lot: bare earth
+    for (let x = 50; x <= 150; x += 10) {
+      R(x0 + x, 100, 1, 6, "#8b889a"); // fence posts, back and front
+      R(x0 + x, 148, 1, 6, "#8b889a");
+    }
+    R(x0 + 50, 102, 101, 1, "#8b889a");
+    R(x0 + 50, 150, 101, 1, "#8b889a");
+    R(x0 + 74, 126, 2, 14, "#6e4526"); // the sign and its two legs
+    R(x0 + 124, 126, 2, 14, "#6e4526");
+    R(x0 + 70, 112, 60, 15, "#a8703c");
+    text("THIS LOT", x0 + 85, 114, "#241e2b");
+    text("IS FREE", x0 + 87, 120, "#241e2b");
+  },
+
+  // People and things in front. The town draws them from back to front by y (where the feet are).
+  items(api, t, x0) {
+    // one visitor strolling along the pavement: 20 seconds there, 20 seconds back
+    const k = (t % 40) / 20;
+    const x = x0 + 30 + 140 * (k < 1 ? k : 2 - k);
+    const y = 164;
+    return [{ y, d: () => api.drawChar(api.ROW.courier, x, y, null, "example.visitor") }];
+  },
+});

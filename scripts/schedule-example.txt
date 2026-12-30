@@ -1,0 +1,23 @@
+OPTIONAL: run the town by itself on a Mac or Linux (cron). Windows: scripts\windows\jobs.py
+
+1. Cron uses this computer's time zone. The daily run must start after the US market closes (16:00 New York),
+   in summer and in winter. This prints the right days and time for this computer (it installs nothing):
+
+     .venv/bin/python scripts/windows/jobs.py show
+
+2. Type `crontab -e` and add these lines. Change /path/to/town, and the time and days on the second line
+   (minute, hour, day, month, weekdays; 1 = Monday, 6 = Saturday). Keep the quotes.
+
+   # the crypto Degen, every hour at :03
+   3 * * * *    bash "/path/to/town/scripts/run.sh" degen
+   # the stock fund, after the US close. This example is for New York: 16:30, Monday to Friday
+   30 16 * * 1-5    bash "/path/to/town/scripts/run.sh" mech
+   # the town page on http://127.0.0.1:8787, from the next restart
+   @reboot    cd "/path/to/town" && .venv/bin/python -m fund.degen_web
+
+   Elsewhere the time and the days differ. London: 30 21 * * 1-5. Sydney: 30 8 * * 2-6.
+
+3. To stop them: `crontab -e` again and delete the lines.
+
+The computer must be awake. On a Mac, cron may need Full Disk Access (System Settings > Privacy & Security)
+if the town is in Documents, Desktop or Downloads.

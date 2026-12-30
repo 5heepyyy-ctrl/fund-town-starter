@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "town-windows",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "fund.start"],
+      "port": 8787
+    },
+    {
+      "name": "town-mac-linux",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "fund.start"],
+      "port": 8787
+    }
+  ]
+}
